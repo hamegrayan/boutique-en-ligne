@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.example</groupId>
+    <artifactId>boutique-en-ligne</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+
+    <packaging>pom</packaging>
+
+    <name>boutique-en-ligne</name>
+
+    <modules>
+        <module>customer-service</module>
+        <module>product-service</module>
+        <module>order-service</module>
+        <module>eureka-service</module>
+        <module>gateway-service</module>
+        <module>config-service</module>
+    </modules>
+</project>

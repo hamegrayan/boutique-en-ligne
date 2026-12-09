@@ -1,0 +1,17 @@
+# Fichiers generes par Maven
+target/
+
+# Fichiers IntelliJ IDEA
+.idea/
+*.iml
+
+# Fichiers temporaires
+*.log
+*.tmp
+
+# Fichiers systeme
+.DS_Store
+Thumbs.db
+
+# Variables d'environnement
+.env
