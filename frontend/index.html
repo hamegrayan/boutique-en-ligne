@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>MicroService — Votre boutique informatique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- BARRE SUPERIEURE -->
+
+<div class="top-bar">
+    MICROSERVICE — La technologie à votre portée
+</div>
+
+<!-- EN-TETE -->
+
+<header class="header">
+
+    <div class="header-inner">
+
+        <a class="logo" href="#" onclick="showPage('home'); return false;">
+            <span class="logo-icon">M</span>
+            <span>Micro<span class="blue-text">Service.</span></span>
+        </a>
+
+        <form class="search-bar" id="global-search-form">
+            <input type="search" id="global-search"
+                   placeholder="Rechercher un produit...">
+            <button type="submit">Rechercher</button>
+        </form>
+
+        <div class="header-actions">
+
+            <button class="icon-button" onclick="showPage('orders')">
+                <span>Mes commandes</span>
+            </button>
+
+            <button class="cart-button" onclick="showPage('cart')">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7">
+                    <path d="M3 3h2l2.5 12h12l2-9H6"/>
+                    <circle cx="9" cy="20" r="1"/>
+                    <circle cx="19" cy="20" r="1"/>
+                </svg>
+                Panier
+                <span id="cart-count">0</span>
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- NAVIGATION -->
+
+<nav class="navigation">
+
+    <div class="nav-inner">
+
+        <button class="nav-link active" data-page="home"
+                onclick="showPage('home')">
+            Accueil
+        </button>
+
+        <button class="nav-link" data-page="shop"
+                onclick="openCategory('all')">
+            Tous les produits
+        </button>
+
+        <button class="nav-link"
+                onclick="openCategory('computers')">
+            Ordinateurs
+        </button>
+
+        <button class="nav-link"
+                onclick="openCategory('audio')">
+            Audio
+        </button>
+
+        <button class="nav-link"
+                onclick="openCategory('accessories')">
+            Accessoires
+        </button>
+
+        <button class="nav-link"
+                onclick="openCategory('components')">
+            Composants
+        </button>
+
+        <button class="admin-link" data-page="admin"
+                onclick="showPage('admin')">
+            Administration
+        </button>
+
+    </div>
+
+</nav>
+
+<!-- NOTIFICATIONS -->
+
+<div id="toast-container" aria-live="polite"></div>
+
+<main>
+
+    <!-- ACCUEIL -->
+
+    <section id="home" class="page">
+
+        <div class="hero">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    TECHNOLOGIE & INNOVATION
+                </span>
+
+                <h1>
+                    Équipez-vous<br>
+                    pour <span>demain.</span>
+                </h1>
+
+                <p>
+                    Découvrez notre sélection de produits informatiques,
+                    équipements et accessoires pour votre quotidien.
+                </p>
+
+                <div class="hero-actions">
+
+                    <button class="btn btn-primary"
+                            onclick="openCategory('all')">
+                        Découvrir la boutique →
+                    </button>
+
+                    <button class="btn btn-outline-light"
+                            onclick="scrollToProducts()">
+                        Nos produits
+                    </button>
+
+                </div>
+
+                <div class="hero-note">
+                    Des produits adaptés à tous vos besoins.
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="hero-glow"></div>
+
+                <img
+                        src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=85"
+                        alt="Ordinateur portable"
+                        onerror="imageFallback(this, 'computers')">
+
+                <div class="floating-label">
+                    <span class="live-dot"></span>
+                    Découvrez notre catalogue
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- AVANTAGES -->
+
+        <div class="benefits">
+
+            <div class="benefit">
+                <span class="benefit-icon">✓</span>
+                <div>
+                    <strong>Stock actualisé</strong>
+                    <small>Disponibilité des produits</small>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <span class="benefit-icon">↗</span>
+                <div>
+                    <strong>Commande simplifiée</strong>
+                    <small>Achetez en quelques clics</small>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <span class="benefit-icon">◎</span>
+                <div>
+                    <strong>Suivi des commandes</strong>
+                    <small>Consultez leur état</small>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <span class="benefit-icon">◇</span>
+                <div>
+                    <strong>Large sélection</strong>
+                    <small>Informatique et accessoires</small>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CATEGORIES -->
+
+        <div class="content-wrapper">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-kicker">EXPLORER</span>
+                    <h2>Nos catégories</h2>
+                    <p>Trouvez l'équipement qui vous correspond.</p>
+                </div>
+
+            </div>
+
+            <div class="category-grid">
+
+                <button class="category-card"
+                        onclick="openCategory('computers')">
+
+                    <img
+                            src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=500&q=80"
+                            alt="Ordinateurs"
+                            onerror="imageFallback(this, 'computers')">
+
+                    <strong>Ordinateurs</strong>
+                    <small>Découvrir →</small>
+
+                </button>
+
+                <button class="category-card"
+                        onclick="openCategory('audio')">
+
+                    <img
+                            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80"
+                            alt="Audio"
+                            onerror="imageFallback(this, 'audio')">
+
+                    <strong>Audio</strong>
+                    <small>Découvrir →</small>
+
+                </button>
+
+                <button class="category-card"
+                        onclick="openCategory('accessories')">
+
+                    <img
+                            src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=500&q=80"
+                            alt="Accessoires"
+                            onerror="imageFallback(this, 'accessories')">
+
+                    <strong>Accessoires</strong>
+                    <small>Découvrir →</small>
+
+                </button>
+
+                <button class="category-card"
+                        onclick="openCategory('components')">
+
+                    <img
+                            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80"
+                            alt="Composants"
+                            onerror="imageFallback(this, 'components')">
+
+                    <strong>Composants</strong>
+                    <small>Découvrir →</small>
+
+                </button>
+
+            </div>
+
+            <!-- PRODUITS EN VEDETTE -->
+
+            <div class="section-heading" id="featured-section">
+
+                <div>
+                    <span class="section-kicker">NOTRE SELECTION</span>
+                    <h2>Produits à découvrir</h2>
+                    <p>Explorez les produits disponibles dans notre boutique.</p>
+                </div>
+
+                <button class="btn btn-secondary"
+                        onclick="openCategory('all')">
+                    Voir tous les produits →
+                </button>
+
+            </div>
+
+            <div id="featured-products" class="product-grid"></div>
+
+            <!-- BANNIERE SECONDAIRE -->
+
+            <div class="promo-banner">
+
+                <div>
+                    <span class="eyebrow">MicroService</span>
+                    <h2>Votre prochain équipement vous attend.</h2>
+                    <p>Découvrez notre catalogue informatique.</p>
+                </div>
+
+                <button class="btn btn-white"
+                        onclick="openCategory('all')">
+                    Explorer maintenant →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- BOUTIQUE -->
+
+    <section id="shop" class="page content-wrapper" hidden>
+
+        <div class="breadcrumb">
+            Accueil / Boutique
+        </div>
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-kicker">CATALOGUE</span>
+                <h2>Notre boutique</h2>
+                <p id="product-count">Chargement des produits...</p>
+            </div>
+
+        </div>
+
+        <div class="shop-layout">
+
+            <aside class="filters">
+
+                <h3>Filtres</h3>
+
+                <label>
+                    Rechercher
+                    <input type="search" id="shop-search"
+                           placeholder="Nom du produit"
+                           oninput="renderShop()">
+                </label>
+
+                <label>
+                    Catégorie
+
+                    <select id="category-filter" onchange="renderShop()">
+                        <option value="all">Toutes les catégories</option>
+                        <option value="computers">Ordinateurs</option>
+                        <option value="audio">Audio</option>
+                        <option value="accessories">Accessoires</option>
+                        <option value="components">Composants</option>
+                        <option value="other">Autres produits</option>
+                    </select>
+
+                </label>
+
+                <label>
+                    Prix maximum (DA)
+                    <input type="number" id="max-price"
+                           min="0" placeholder="Sans limite"
+                           oninput="renderShop()">
+                </label>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="stock-filter"
+                           onchange="renderShop()">
+                    Produits disponibles uniquement
+                </label>
+
+                <button class="btn btn-secondary full-width"
+                        onclick="resetFilters()">
+                    Réinitialiser
+                </button>
+
+            </aside>
+
+            <div class="shop-content">
+
+                <div class="shop-toolbar">
+
+                    <span>Résultats du catalogue</span>
+
+                    <select id="sort-products" onchange="renderShop()">
+                        <option value="default">Tri par défaut</option>
+                        <option value="price-asc">Prix croissant</option>
+                        <option value="price-desc">Prix décroissant</option>
+                        <option value="name">Nom du produit</option>
+                    </select>
+
+                </div>
+
+                <div id="shop-products" class="product-grid"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PANIER -->
+
+    <section id="cart" class="page content-wrapper" hidden>
+
+        <div class="breadcrumb">Accueil / Panier</div>
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-kicker">VOS ACHATS</span>
+                <h2>Mon panier</h2>
+                <p>Vérifiez vos articles avant de passer commande.</p>
+            </div>
+
+            <button class="btn btn-secondary"
+                    onclick="openCategory('all')">
+                Continuer mes achats
+            </button>
+
+        </div>
+
+        <div class="checkout-layout">
+
+            <div>
+
+                <div class="panel">
+                    <h3>Articles sélectionnés</h3>
+                    <div id="cart-items"></div>
+                </div>
+
+                <div class="panel">
+
+                    <h3>Informations du client</h3>
+
+                    <label>
+                        Sélectionner votre profil
+
+                        <select id="checkout-customer"
+                                onchange="invalidatePreview()">
+                            <option value="">Choisir un client</option>
+                        </select>
+
+                    </label>
+
+                    <p class="muted">
+                        Vous n'avez pas encore de profil ?
+                    </p>
+
+                    <button class="btn btn-secondary"
+                            onclick="openRegistration()">
+                        Créer un profil client
+                    </button>
+
+                </div>
+
+            </div>
+
+            <aside class="panel checkout-summary">
+
+                <h3>Résumé de la commande</h3>
+
+                <div class="summary-line">
+                    <span>Nombre d'articles</span>
+                    <strong id="summary-count">0</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Sous-total estimé</span>
+                    <strong id="cart-subtotal">0 DA</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Total vérifié</span>
+                    <strong id="verified-total">Non calculé</strong>
+                </div>
+
+                <hr>
+
+                <div class="summary-total">
+                    <span>Total estimé</span>
+                    <strong id="cart-total">0 DA</strong>
+                </div>
+
+                <button class="btn btn-secondary full-width"
+                        onclick="previewOrder()">
+                    Vérifier le montant
+                </button>
+
+                <button class="btn btn-primary full-width"
+                        id="checkout-button"
+                        onclick="createOrder()">
+                    Valider ma commande →
+                </button>
+
+                <button class="text-button"
+                        onclick="clearCart()">
+                    Vider le panier
+                </button>
+
+                <p class="muted small-text">
+                    Le montant final et la disponibilité sont
+                    vérifiés par nos microservices.
+                    Aucun paiement bancaire n'est effectué.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </section>
+
+    <!-- COMMANDES CLIENT -->
+
+    <section id="orders" class="page content-wrapper" hidden>
+
+        <div class="breadcrumb">Accueil / Mes commandes</div>
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-kicker">SUIVI</span>
+                <h2>Mes commandes</h2>
+                <p>Consultez l'historique et l'état de vos commandes.</p>
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <label>
+                Sélectionner un client
+
+                <select id="my-orders-customer"
+                        onchange="loadMyOrders()">
+                    <option value="">Choisir un client</option>
+                </select>
+
+            </label>
+
+        </div>
+
+        <div id="my-orders-list"></div>
+
+    </section>
+
+    <!-- ADMINISTRATION -->
+
+    <section id="admin" class="page content-wrapper" hidden>
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-kicker">ESPACE DE GESTION</span>
+                <h2>Administration</h2>
+                <p>Gestion centralisée de la boutique MicroService.</p>
+            </div>
+
+            <span id="connection-status" class="connection-status">
+                Connexion...
+            </span>
+
+        </div>
+
+        <div class="admin-layout">
+
+            <aside class="admin-sidebar">
+
+                <div class="admin-brand">
+                    <span class="logo-icon">M</span>
+                    <div>
+                        <strong>MicroService</strong>
+                        <small>Administration</small>
+                    </div>
+                </div>
+
+                <button class="admin-tab active"
+                        data-admin="dashboard"
+                        onclick="showAdmin('dashboard')">
+                    ▦ Tableau de bord
+                </button>
+
+                <button class="admin-tab"
+                        data-admin="customers"
+                        onclick="showAdmin('customers')">
+                    ◉ Gestion des clients
+                </button>
+
+                <button class="admin-tab"
+                        data-admin="products"
+                        onclick="showAdmin('products')">
+                    ◇ Gestion des produits
+                </button>
+
+                <button class="admin-tab"
+                        data-admin="all-orders"
+                        onclick="showAdmin('all-orders')">
+                    ▤ Gestion des commandes
+                </button>
+
+                <button class="admin-tab"
+                        data-admin="movements"
+                        onclick="showAdmin('movements')">
+                    ⇄ Mouvements de stock
+                </button>
+
+                <button class="admin-tab back-store"
+                        onclick="showPage('home')">
+                    ← Retour à la boutique
+                </button>
+
+            </aside>
+
+            <div class="admin-content">
+
+                <!-- DASHBOARD -->
+
+                <div id="admin-dashboard" class="admin-page">
+
+                    <div class="section-heading">
+                        <h3>Vue d'ensemble</h3>
+
+                        <button class="btn btn-secondary"
+                                onclick="refreshAll()">
+                            Actualiser
+                        </button>
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+                            <span>Clients</span>
+                            <strong id="stat-customers">0</strong>
+                        </div>
+
+                        <div class="stat-card">
+                            <span>Produits</span>
+                            <strong id="stat-products">0</strong>
+                        </div>
+
+                        <div class="stat-card">
+                            <span>Commandes</span>
+                            <strong id="stat-orders">0</strong>
+                        </div>
+
+                        <div class="stat-card green">
+                            <span>Confirmées</span>
+                            <strong id="stat-confirmed">0</strong>
+                        </div>
+
+                        <div class="stat-card orange">
+                            <span>En attente</span>
+                            <strong id="stat-pending">0</strong>
+                        </div>
+
+                        <div class="stat-card red">
+                            <span>Échouées</span>
+                            <strong id="stat-failed">0</strong>
+                        </div>
+
+                        <div class="stat-card green">
+                            <span>Montant des commandes confirmées</span>
+                            <strong id="stat-revenue">0 DA</strong>
+                        </div>
+
+                        <div class="stat-card red">
+                            <span>Produits en rupture</span>
+                            <strong id="stat-out-of-stock">0</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <h3>Dernières commandes</h3>
+                        <div id="recent-orders" class="table-wrap"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- CLIENTS -->
+
+                <div id="admin-customers" class="admin-page" hidden>
+
+                    <div class="panel">
+
+                        <h3 id="customer-form-title">
+                            Ajouter un client
+                        </h3>
+
+                        <form id="customer-form">
+
+                            <input type="hidden" id="customer-id">
+
+                            <div class="form-grid">
+
+                                <label>
+                                    Nom complet
+                                    <input id="customer-name"
+                                           type="text" required>
+                                </label>
+
+                                <label>
+                                    E-mail
+                                    <input id="customer-email"
+                                           type="email" required>
+                                </label>
+
+                                <label>
+                                    Téléphone
+                                    <input id="customer-phone"
+                                           type="tel">
+                                </label>
+
+                                <label>
+                                    Adresse
+                                    <input id="customer-address"
+                                           type="text">
+                                </label>
+
+                            </div>
+
+                            <div class="actions">
+
+                                <button class="btn btn-primary"
+                                        type="submit">
+                                    Enregistrer
+                                </button>
+
+                                <button class="btn btn-secondary"
+                                        type="button"
+                                        onclick="resetCustomerForm()">
+                                    Annuler
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                    <div class="toolbar">
+
+                        <input type="search" id="customer-search"
+                               placeholder="Rechercher un client..."
+                               oninput="renderCustomers()">
+
+                        <button class="btn btn-secondary"
+                                onclick="loadCustomers().catch(showError)">
+                            Actualiser
+                        </button>
+
+                    </div>
+
+                    <div id="customers-table" class="table-wrap"></div>
+
+                </div>
+
+                <!-- PRODUITS -->
+
+                <div id="admin-products" class="admin-page" hidden>
+
+                    <div class="panel">
+
+                        <h3 id="product-form-title">
+                            Ajouter un produit
+                        </h3>
+
+                        <form id="product-form">
+
+                            <input type="hidden" id="product-id">
+
+                            <div class="form-grid">
+
+                                <label>
+                                    Nom
+                                    <input type="text"
+                                           id="product-name" required>
+                                </label>
+
+                                <label>
+                                    Description
+                                    <input type="text"
+                                           id="product-description">
+                                </label>
+
+                                <label>
+                                    Prix (DA)
+                                    <input type="number"
+                                           id="product-price"
+                                           min="0.01" step="0.01" required>
+                                </label>
+
+                                <label>
+                                    Stock
+                                    <input type="number"
+                                           id="product-stock"
+                                           min="0" step="1" required>
+                                </label>
+
+                            </div>
+
+                            <div class="actions">
+
+                                <button class="btn btn-primary"
+                                        type="submit">
+                                    Enregistrer
+                                </button>
+
+                                <button class="btn btn-secondary"
+                                        type="button"
+                                        onclick="resetProductForm()">
+                                    Annuler
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                    <div class="toolbar">
+
+                        <input type="search" id="product-search"
+                               placeholder="Rechercher un produit..."
+                               oninput="renderAdminProducts()">
+
+                        <button class="btn btn-secondary"
+                                onclick="loadProducts().catch(showError)">
+                            Actualiser
+                        </button>
+
+                    </div>
+
+                    <div id="products-table" class="table-wrap"></div>
+
+                    <div class="panel">
+
+                        <h3>Vérifier la disponibilité</h3>
+
+                        <div class="toolbar">
+
+                            <select id="availability-product"></select>
+
+                            <input type="number"
+                                   id="availability-quantity"
+                                   min="1" step="1" value="1">
+
+                            <button class="btn btn-primary"
+                                    onclick="checkAvailability()">
+                                Vérifier
+                            </button>
+
+                        </div>
+
+                        <p id="availability-result"></p>
+
+                    </div>
+
+                </div>
+
+                <!-- COMMANDES ADMIN -->
+
+                <div id="admin-all-orders" class="admin-page" hidden>
+
+                    <div class="panel">
+
+                        <h3>Filtrer les commandes</h3>
+
+                        <div class="toolbar">
+
+                            <select id="order-filter-customer">
+                                <option value="">Tous les clients</option>
+                            </select>
+
+                            <select id="order-filter-status">
+                                <option value="">Tous les statuts</option>
+                                <option value="CONFIRMED">Confirmée</option>
+                                <option value="PENDING">En attente</option>
+                                <option value="FAILED">Échouée</option>
+                            </select>
+
+                            <button class="btn btn-primary"
+                                    onclick="filterAdminOrders()">
+                                Filtrer
+                            </button>
+
+                            <button class="btn btn-secondary"
+                                    onclick="resetOrderFilters()">
+                                Réinitialiser
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div id="orders-table" class="table-wrap"></div>
+
+                </div>
+
+                <!-- MOUVEMENTS DE STOCK -->
+
+                <div id="admin-movements" class="admin-page" hidden>
+
+                    <div class="panel">
+
+                        <h3>Mouvements de stock</h3>
+
+                        <p class="muted">
+                            Historique des diminutions et restaurations
+                            de stock par commande.
+                        </p>
+
+                        <div class="toolbar">
+
+                            <select id="movement-order"></select>
+
+                            <button class="btn btn-primary"
+                                    onclick="loadStockMovements()">
+                                Consulter
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div id="movements-table" class="table-wrap"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FENETRE DETAILS PRODUIT -->
+
+<dialog id="product-dialog">
+
+    <button class="dialog-close"
+            onclick="closeDialog('product-dialog')">
+        ×
+    </button>
+
+    <div id="product-details"></div>
+
+</dialog>
+
+<!-- FENETRE DETAILS COMMANDE -->
+
+<dialog id="order-dialog">
+
+    <button class="dialog-close"
+            onclick="closeDialog('order-dialog')">
+        ×
+    </button>
+
+    <div id="order-details"></div>
+
+</dialog>
+
+<!-- INSCRIPTION CLIENT -->
+
+<dialog id="registration-dialog">
+
+    <button class="dialog-close"
+            onclick="closeDialog('registration-dialog')">
+        ×
+    </button>
+
+    <h2>Créer un profil client</h2>
+
+    <p class="muted">
+        Renseignez vos informations pour passer commande.
+    </p>
+
+    <form id="registration-form">
+
+        <div class="form-grid">
+
+            <label>
+                Nom complet
+                <input type="text" id="register-name" required>
+            </label>
+
+            <label>
+                Adresse e-mail
+                <input type="email" id="register-email" required>
+            </label>
+
+            <label>
+                Téléphone
+                <input type="tel" id="register-phone">
+            </label>
+
+            <label>
+                Adresse
+                <input type="text" id="register-address">
+            </label>
+
+        </div>
+
+        <button class="btn btn-primary full-width"
+                type="submit">
+            Créer mon profil
+        </button>
+
+    </form>
+
+</dialog>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <div class="footer-logo">
+                Micro<span>Service.</span>
+            </div>
+
+            <p>
+                Votre boutique informatique.
+                Découvrez des équipements adaptés à vos besoins.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h4>Navigation</h4>
+
+            <button onclick="showPage('home')">Accueil</button>
+            <button onclick="openCategory('all')">Boutique</button>
+            <button onclick="showPage('cart')">Mon panier</button>
+            <button onclick="showPage('orders')">Mes commandes</button>
+
+        </div>
+
+        <div>
+
+            <h4>Nos catégories</h4>
+
+            <button onclick="openCategory('computers')">Ordinateurs</button>
+            <button onclick="openCategory('audio')">Audio</button>
+            <button onclick="openCategory('accessories')">Accessoires</button>
+            <button onclick="openCategory('components')">Composants</button>
+
+        </div>
+
+        <div>
+
+            <h4>Notre projet</h4>
+
+            <p>Architecture Microservices</p>
+            <p>HAMEG Rayan</p>
+            <p>CHERFI Wissem</p>
+            <p>UMMTO — 2026/2027</p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <span>© 2026 MicroService. Projet universitaire.</span>
+
+        <span>Spring Boot · Spring Cloud · MySQL</span>
+
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
